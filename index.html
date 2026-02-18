@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contábil Pessoal Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              app: {
+                blue: '#2563EB',
+                green: '#15803D',
+                red: '#DC2626',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'Roboto', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            animation: {
+              'pop-in': 'popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+              'slide-up': 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+              'pulse-soft': 'pulseSoft 3s infinite',
+            },
+            keyframes: {
+              popIn: {
+                '0%': { opacity: '0', transform: 'scale(0.95)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              pulseSoft: {
+                '0%, 100%': { opacity: '1' },
+                '50%': { opacity: '0.8' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* --- GLOBAL UTILS --- */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #64748b;
+      }
+
+      /* Staggered Animation */
+      tbody tr {
+        animation: slideUp 0.4s ease-out forwards;
+        opacity: 0;
+      }
+      tbody tr:nth-child(1) { animation-delay: 0.05s; }
+      tbody tr:nth-child(2) { animation-delay: 0.1s; }
+      tbody tr:nth-child(3) { animation-delay: 0.15s; }
+      tbody tr:nth-child(4) { animation-delay: 0.2s; }
+      tbody tr:nth-child(5) { animation-delay: 0.25s; }
+      tbody tr:nth-child(n+6) { animation-delay: 0.3s; }
+
+      @keyframes slideUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Noise Texture Class (Used in Glass Themes) */
+      .bg-noise {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+
+      /* --- THEME OVERRIDES --- */
+
+      /* 1. GLASSMORPHISM LIGHT */
+      /* Note: The gradient background is handled by the GlassBackground React component for animation. */
+      html.theme-glass-light body {
+        background-color: #f3f4f6; /* Fallback */
+        color: #1e293b;
+      }
+      html.theme-glass-light .bg-white,
+      html.theme-glass-light .bg-slate-50,
+      html.theme-glass-light .bg-slate-100 {
+        background-color: rgba(255, 255, 255, 0.4) !important;
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.6) !important;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05) !important;
+      }
+      /* Sidebar specific */
+      html.theme-glass-light aside {
+        background-color: rgba(255, 255, 255, 0.3) !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.5) !important;
+      }
+      html.theme-glass-light header {
+        background-color: rgba(255, 255, 255, 0.3) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+      }
+      /* Inputs and Cards */
+      html.theme-glass-light input, 
+      html.theme-glass-light select {
+        background-color: rgba(255, 255, 255, 0.5) !important;
+        border-color: rgba(255, 255, 255, 0.6) !important;
+      }
+
+      /* 2. GLASSMORPHISM DARK */
+      html.theme-glass-dark body {
+        background-color: #0f172a; /* Fallback */
+        color: #e2e8f0;
+      }
+      html.theme-glass-dark .bg-white, /* Fallback for when dark mode class isn't applied perfectly */
+      html.theme-glass-dark .dark\:bg-slate-800, 
+      html.theme-glass-dark .dark\:bg-slate-900,
+      html.theme-glass-dark .dark\:bg-slate-950 {
+        background-color: rgba(17, 25, 40, 0.4) !important;
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3) !important;
+      }
+      html.theme-glass-dark .dark\:border-slate-700,
+      html.theme-glass-dark .dark\:border-slate-800 {
+         border-color: rgba(255, 255, 255, 0.05) !important;
+      }
+      html.theme-glass-dark input, 
+      html.theme-glass-dark select {
+        background-color: rgba(0, 0, 0, 0.2) !important;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+        color: white !important;
+      }
+      html.theme-glass-dark aside {
+        background-color: rgba(10, 10, 20, 0.4) !important;
+      }
+
+      /* 3. BLACKOUT (OLED) */
+      html.theme-blackout body { background-color: #000000 !important; }
+      html.theme-blackout .dark\:bg-slate-800,
+      html.theme-blackout .dark\:bg-slate-900,
+      html.theme-blackout .dark\:bg-slate-950,
+      html.theme-blackout header,
+      html.theme-blackout aside {
+        background-color: #000000 !important;
+      }
+      html.theme-blackout .dark\:border-slate-700,
+      html.theme-blackout .dark\:border-slate-800,
+      html.theme-blackout .border-slate-200 {
+        border-color: #333333 !important;
+      }
+      html.theme-blackout .shadow-sm, 
+      html.theme-blackout .shadow-lg {
+        box-shadow: none !important;
+        border: 1px solid #333 !important;
+      }
+
+      /* 4. MINIMALIST (Wireframe) */
+      html.theme-minimalist body {
+        background-color: #ffffff !important;
+        font-family: 'Courier New', Courier, monospace !important; 
+      }
+      html.theme-minimalist * { border-radius: 0px !important; box-shadow: none !important; }
+      html.theme-minimalist .bg-white, 
+      html.theme-minimalist .bg-slate-50, 
+      html.theme-minimalist .bg-slate-100,
+      html.theme-minimalist header,
+      html.theme-minimalist aside {
+        background-color: #ffffff !important;
+        border-color: #000000 !important;
+      }
+      html.theme-minimalist .bg-app-blue {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+      }
+      html.theme-minimalist .text-app-blue { color: #000000 !important; text-decoration: underline; }
+
+      /* PRINT Styles */
+      @media print {
+        @page { size: landscape; margin: 10mm; }
+        body * { visibility: hidden; }
+        aside, header, button, input, select, .no-print, ::-webkit-scrollbar, .bg-noise { display: none !important; }
+        #root, main, .print-area, .print-area * { visibility: visible; }
+        main { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; background: white !important; color: black !important; overflow: visible !important; }
+        table { width: 100% !important; border-collapse: collapse !important; font-size: 10pt !important; }
+        th, td { border: 1px solid #ddd !important; color: black !important; background: white !important; }
+        .print-header { display: block !important; visibility: visible !important; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+        .shadow-sm, .shadow-lg, .shadow-xl { box-shadow: none !important; }
+        .bg-white, .dark\:bg-slate-800, .bg-slate-50 { background: transparent !important; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react/": "https://esm.sh/react@18.3.1/",
+    "react-dom": "https://esm.sh/react-dom@18.3.1",
+    "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.22.3?external=react,react-dom",
+    "lucide-react": "https://esm.sh/lucide-react@0.344.0?external=react",
+    "dexie": "https://esm.sh/dexie@3.2.4",
+    "dexie-react-hooks": "https://esm.sh/dexie-react-hooks@1.1.7?external=react,dexie",
+    "framer-motion": "https://esm.sh/framer-motion@11.0.8?external=react,react-dom"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-500 ease-in-out">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
